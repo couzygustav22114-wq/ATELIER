@@ -1,0 +1,10 @@
+{
+  "//": "Public website (GitHub Pages) build. These files are not uploaded: their licence (Sketchfab Standard) does not allow sharing the file itself. They keep working in pnpm dev on this PC.",
+  "excludeScenes": ["interior/MEGA HOUSE INTERIOR.glb"],
+  "excludeFiles": [
+    "models/owner/lifestyle/iphone-18-pro-max.glb",
+    "models/owner/lifestyle/iphone-duo.glb",
+    "models/owner/thumbs/iphone-18-pro-max.webp",
+    "models/owner/thumbs/iphone-duo.webp"
+  ]
+}

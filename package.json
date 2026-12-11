@@ -1,0 +1,15 @@
+{
+  "name": "atelier",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "pnpm --filter kiosk-web dev",
+    "dev:vr": "pnpm --filter kiosk-web dev:vr",
+    "build": "pnpm --filter kiosk-web build",
+    "build:pages": "pnpm --filter kiosk-web build:pages",
+    "start": "pnpm --filter kiosk-web start",
+    "typecheck": "pnpm --filter kiosk-web typecheck",
+    "preview": "pnpm --filter kiosk-web build && pnpm --filter kiosk-web start"
+  }
+}

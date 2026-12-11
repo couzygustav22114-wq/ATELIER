@@ -1,0 +1,35 @@
+node_modules
+.next
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env*.local
+
+# Generated (copied from node_modules by scripts/copy-runtime-assets.mjs)
+apps/kiosk-web/public/mediapipe/wasm
+apps/kiosk-web/public/decoders
+
+# Public website build (pnpm build:pages)
+apps/kiosk-web/out
+apps/kiosk-web/public/showroom-files
+apps/kiosk-web/.showroom-files-route
+
+# Raw source models stay on the owner's PC (optimised copies are in public/models/owner)
+incoming-models/**/*.glb
+incoming-models/**/*.gltf
+incoming-models/**/*.bin
+incoming-models/**/*.zip
+
+# Not shared publicly: licence (Sketchfab Standard) forbids re-distributing the file.
+# They still work locally with pnpm dev. See apps/kiosk-web/public-site.json.
+apps/kiosk-web/public/models/owner/lifestyle/iphone-18-pro-max.glb
+apps/kiosk-web/public/models/owner/lifestyle/iphone-duo.glb
+apps/kiosk-web/public/models/owner/thumbs/iphone-18-pro-max.webp
+apps/kiosk-web/public/models/owner/thumbs/iphone-duo.webp
+showroom-models/interior/MEGA HOUSE INTERIOR.glb
+
+# Unused older files
+showroom-models/museum/
+apps/kiosk-web/public/models/products/
+apps/kiosk-web/public/showroom/interior/
+apps/kiosk-web/public/showroom/museum/

@@ -1,0 +1,49 @@
+# Builds the public website (static copy of apps/kiosk-web) and publishes it
+# on GitHub Pages on every push to main. Can also be started by hand from the
+# Actions tab ("Run workflow").
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install pnpm (version from package.json)
+        run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      # Gives the path the site is served from ("/<repo>" for a project site).
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: pnpm build:pages
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: apps/kiosk-web/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
